@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e3a44">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Horario">
+<title>Horario de vacaciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo, de entrenador; poco texto, mucho hacer.
+   IDEA: la madrugada — el día empieza a las 4:30 antes del amanecer.
+   PICTURE: la línea del día con horas grandes colgando, que se va llenando al marcar.
+   COLOUR and TYPE: azul petróleo de madrugada, coral de amanecer como acento; Sora + Inter.
+   LAYOUT: barra de días arriba, línea del día como protagonista, luego carrera y revisión. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f7,#0b1a1f);--card:light-dark(#ffffff,#12262d);--ink:light-dark(#0f2228,#e8f1f2);--mute:light-dark(#587076,#8aa5ab);--line:light-dark(#d5e1e3,#22404a);--deep:light-dark(#0e3a44,#0e3a44);--sun:#ff7a59;--sunsoft:light-dark(#ffe6de,#3a2520);--ok:light-dark(#0d7a6a,#4fd1b5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:24px;margin-bottom:12px}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:max(clamp(20px,3.5vw,48px),env(safe-area-inset-top));background:linear-gradient(180deg,#0e3a44 0%,#14505a 70%,#1d5d62 100%);color:#eef7f6}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+.top p{margin:6px 0 0;color:#b9d6d6;max-width:46ch}
+.stats{display:flex;gap:22px}
+.stat b{display:block;font:800 clamp(28px,4vw,40px)/1 Sora,sans-serif;color:#ffb39d}
+.stat span{font-size:13px;color:#b9d6d6}
+.days{display:flex;gap:6px;margin-top:22px;overflow-x:auto;padding-bottom:4px}
+.days button{flex:1 0 64px;min-height:56px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#eef7f6;padding:6px 4px;position:relative}
+.days button small{display:block;font-size:12px;color:#a9c9c9}
+.days button[aria-pressed=true]{background:#ff7a59;color:#1b0f0b}
+.days button[aria-pressed=true] small{color:#3b1d14}
+.days .m{position:absolute;left:8px;right:8px;bottom:5px;height:3px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
+.days .m i{display:block;height:100%;background:#4fd1b5}
+.days .today::after{content:"";position:absolute;top:6px;right:8px;width:6px;height:6px;border-radius:50%;background:#ffd36b}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Vacaciones en modo madrugada</h1>
+      <p>7 dic – 23 ene. Marca cada bloque cuando lo termines. Si un día no sale, al otro se retoma: lo que no se vale es soltar dos días seguidos.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sWeek">0%</b><span>de la semana</span></div>
+      <div class="stat"><b id="sLeft">–</b><span>días para clases</span></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="days" id="days" role="group" aria-label="Día"></div></div>
+</header>
+
+<style>
+.dayhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dayhead h2{margin:0;font-size:clamp(24px,3.5vw,32px)}
+.late{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.late[aria-pressed=true]{background:var(--sunsoft);border-color:var(--sun)}
+.late .sw{width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;transition:.2s}
+.late .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.late[aria-pressed=true] .sw{background:var(--sun)}.late[aria-pressed=true] .sw::after{left:16px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:84px 28px minmax(0,1fr);gap:0 12px;position:relative}
+.tl .t{font:700 22px/1.2 Sora,sans-serif;text-align:right;padding-top:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .t small{display:block;font:500 12px Inter,sans-serif;color:var(--mute)}
+.tl .rail{position:relative;display:flex;justify-content:center}
+.tl .rail::before{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--line)}
+.tl li:first-child .rail::before{top:22px}.tl li:last-child .rail::before{bottom:calc(100% - 22px)}
+.tl .dot{position:relative;margin-top:16px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--mute)}
+.tl li.done .dot{background:var(--ok);border-color:var(--ok)}
+.tl li.fixed .dot{border-style:dotted}
+.blk{margin:6px 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;color:var(--ink)}
+button.blk:hover{border-color:var(--mute)}
+.blk .bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--mute);display:grid;place-items:center;margin-top:2px;font-weight:800;color:#fff}
+li.done .blk{background:light-dark(#e9f6f2,#123a33);border-color:transparent}
+li.done .bx{background:var(--ok);border-color:var(--ok)}
+li.done .blk h3{text-decoration:line-through;text-decoration-color:var(--ok)}
+.blk h3{font-size:17px;font-weight:700}
+.blk p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.blk .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--sunsoft);color:light-dark(#8a2f17,#ffb39d);margin-top:6px}
+.fixed .blk{background:transparent;border-style:dashed}
+@media(max-width:520px){.tl li{grid-template-columns:62px 20px minmax(0,1fr);gap:0 8px}.tl .t{font-size:17px}}
+</style>
+<main class="band">
+  <div class="wrap">
+    <div class="dayhead">
+      <h2 id="dayTitle">Lunes</h2>
+      <button class="late" id="late" aria-pressed="false"><span class="sw"></span>Me quedé tarde en el local</button>
+    </div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</main>
+
+<style>
+.run{background:var(--deep);color:#eef7f6}
+.run h2{color:#fff}.run p{color:#b9d6d6;margin:0 0 16px;max-width:60ch}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.wk{padding:12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.wk b{display:block;font:700 13px Inter,sans-serif;color:#a9c9c9}
+.wk span{display:block;font:700 17px/1.3 Sora,sans-serif;margin-top:4px}
+.wk small{color:#a9c9c9;font-size:13px}
+.wk.now{background:#ff7a59;color:#1b0f0b;border-color:#ff7a59}.wk.now b,.wk.now small{color:#3b1d14}
+.wk.past{opacity:.55}
+.bar{display:flex;height:18px;border-radius:9px;overflow:hidden;margin-top:10px;background:rgba(255,255,255,.1)}
+.bar i{display:block;height:100%}.bar .r{background:#ffb39d}.bar .w{background:rgba(255,255,255,.25)}
+.wk.now .bar .r{background:#1b0f0b}.wk.now .bar .w{background:rgba(0,0,0,.2)}
+</style>
+<section class="band run">
+  <div class="wrap">
+    <h2>Correr desde cero</h2>
+    <p>Lunes, miércoles y viernes. Trota a un ritmo en el que puedas hablar; si te ahogas, vas muy rápido. Si una semana se siente dura, repítela antes de subir.</p>
+    <div class="weeks" id="weeks"></div>
+  </div>
+</section>
+
+<style>
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rev label{display:block;font-weight:600;margin-bottom:6px}
+.rev textarea{width:100%;min-height:110px;font:16px/1.5 Inter,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.revnote{color:var(--mute);font-size:14px;margin:0 0 14px}
+.rules{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.rules li{padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.rules b{color:light-dark(#b8441f,#ffb39d)}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Revisión del domingo</h2>
+    <p class="revnote" id="revWeek">Se guarda por semana en este navegador.</p>
+    <div class="rev">
+      <div><label for="r1">¿Qué salió bien?</label><textarea id="r1"></textarea></div>
+      <div><label for="r2">¿Qué se cayó y por qué?</label><textarea id="r2"></textarea></div>
+      <div><label for="r3">Un ajuste para la próxima semana</label><textarea id="r3"></textarea></div>
+    </div>
+    <ul class="rules">
+      <li><b>Dormir es parte del plan.</b> 9:30 a 4:30 son siete horas; el cuerpo y la memoria se arreglan durmiendo.</li>
+      <li><b>Madrugada sin celular.</b> El bloque de 4:45 es el único que nadie te quita: protégelo.</li>
+      <li><b>TIC entra después.</b> Cuando vayas adelantado en Señales o Software, le cedes uno de sus días.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+{
+const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const SHORT=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const START=new Date(2026,11,7), END=new Date(2027,0,23);
+const RUN=[
+ {r:1,w:2,n:8,txt:'1 min trote · 2 caminar ×8'},
+ {r:1,w:2,n:8,txt:'1 min trote · 2 caminar ×8'},
+ {r:2,w:2,n:6,txt:'2 min trote · 2 caminar ×6'},
+ {r:3,w:2,n:5,txt:'3 min trote · 2 caminar ×5'},
+ {r:5,w:2,n:4,txt:'5 min trote · 2 caminar ×4'},
+ {r:8,w:2,n:3,txt:'8 min trote · 2 caminar ×3'},
+ {r:20,w:0,n:1,txt:'20 min seguidos'}];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=new Date();today.setHours(0,0,0,0);
+const monday=d=>{const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x};
+const ref=today<START?START:today;
+const wkStart=monday(ref);
+const runWeek=d=>Math.floor((monday(d)-START)/(7*864e5));
+let store={};
+try{store=JSON.parse(localStorage.getItem('horarioVac')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('horarioVac',JSON.stringify(store))}catch(e){}};
+
+function runTxt(d,late){
+  const i=Math.min(Math.max(runWeek(d),0),RUN.length-1);
+  return late?'Versión corta: la mitad de las repeticiones':RUN[i].txt+' · semana '+(i+1);
+}
+function blocks(d,late){
+  const g=d.getDay();
+  if(g===0)return[
+    {t:'6:30',h:'Levantarse con calma',p:'Domingo sin alarma de 4:30, pero sin pasarte de las 7.'},
+    {t:'8:00',h:'Ceres · bloque largo',p:'3 horas en la baquela. Deja algo para mostrar en la semana.',tag:'Ceres'},
+    {t:'11:00',h:'Libre',p:'Xbox, descanso, lo que quieras.',fixed:1},
+    {t:'17:00',h:'Revisión de la semana',p:'20 min: llena las tres preguntas de abajo.'},
+    {t:'17:30',h:'Preparar la semana',p:'Qué temas de Señales y Software tocan.'},
+    {t:'21:10',h:'Lectura',p:'20 min, en lugar de Instagram.'},
+    {t:'21:30',h:'Dormir',p:'Mañana arranca a las 4:30.'}];
+  const sig=g===1||g===3||g===5;
+  const b=[
+    {t:'4:30',h:'Levantarse',p:'Agua, luz encendida, nada de celular.'},
+    {t:'4:45',h:sig?'Señales':'Ingeniería de Software',p:'Bloque profundo hasta 7:15. Un tema, de los fundamentos hacia arriba.',tag:'Estudio'},
+    {t:'7:15',h:'Desayuno y salir',p:'',fixed:1},
+    {t:'8:00',h:'Local',p:'Hasta las 6 (o más). No se marca: es fijo.',fixed:1}];
+  if(sig)b.push({t:'18:45',h:'Correr',p:runTxt(d,late),tag:'Físico'});
+  else b.push({t:'18:45',h:'Fuerza y estiramiento',p:late?'Versión corta: 10 min':'20 min en casa: sentadillas, flexiones, plancha, estirar.',tag:'Físico'});
+  if(g===2||g===4)b.push({t:'19:15',h:'Ceres',p:late?'Versión corta: 30 min':'1 hora de avance continuo.',tag:'Ceres'});
+  b.push({t:g===2||g===4?'20:15':'19:30',h:'Cena y libre',p:'',fixed:1},
+         {t:'21:10',h:'Lectura',p:'20 min, en lugar de Instagram.'},
+         {t:'21:30',h:'Dormir',p:'Siete horas hasta las 4:30.'});
+  return b;
+}
+const dateOf=i=>{const d=new Date(wkStart);d.setDate(d.getDate()+i);return d};
+const dayData=d=>store[key(d)]||(store[key(d)]={done:{},late:false});
+const pct=d=>{const dd=store[key(d)];const bl=blocks(d,dd&&dd.late).filter(x=>!x.fixed);if(!dd)return 0;return bl.filter(x=>dd.done[x.h]).length/bl.length};
+let sel=(today>=wkStart&&today<dateOf(7))?(today.getDay()+6)%7:0;
+
+const $=id=>document.getElementById(id);
+function render(){
+  $('days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=dateOf(i);return `<button aria-pressed="${i===sel}" data-i="${i}" class="${key(d)===key(today)?'today':''}">${SHORT[d.getDay()]}<small>${d.getDate()}</small><span class="m"><i style="width:${Math.round(pct(d)*100)}%"></i></span></button>`}).join('');
+  const d=dateOf(sel),dd=dayData(d);
+  $('dayTitle').textContent=DN[d.getDay()]+' '+d.getDate();
+  $('late').setAttribute('aria-pressed',dd.late);
+  $('late').style.display=d.getDay()===0?'none':'';
+  $('tl').innerHTML=blocks(d,dd.late).map(b=>{
+    const done=!b.fixed&&dd.done[b.h];
+    const inner=`${b.fixed?'':`<span class="bx">${done?'✓':''}</span>`}<span><h3></h3><p></p>${b.tag?`<span class="tag"></span>`:''}</span>`;
+    return `<li class="${b.fixed?'fixed':''} ${done?'done':''}"><div class="t">${b.t}</div><div class="rail"><span class="dot"></span></div>${b.fixed?`<div class="blk">${inner}</div>`:`<button class="blk" data-h="" aria-pressed="${!!done}">${inner}</button>`}</li>`}).join('');
+  const lis=$('tl').children,bl=blocks(d,dd.late);
+  bl.forEach((b,i)=>{const li=lis[i];li.querySelector('h3').textContent=b.h;li.querySelector('p').textContent=b.p;if(b.tag)li.querySelector('.tag').textContent=b.tag;const bt=li.querySelector('button');if(bt)bt.dataset.h=b.h});
+  let s=0;for(let i=0;i<7;i++)s+=pct(dateOf(i));
+  $('sWeek').textContent=Math.round(s/7*100)+'%';
+  const left=Math.ceil((END-today)/864e5);$('sLeft').textContent=left>0?left:0;
+  const rw=runWeek(today);
+  $('weeks').innerHTML=RUN.map((r,i)=>{const ds=new Date(START);ds.setDate(ds.getDate()+i*7);const tot=r.n*(r.r+r.w);return `<div class="wk ${i===rw?'now':i<rw?'past':''}"><b>Semana ${i+1} · ${ds.getDate()} ${ds.getMonth()===11?'dic':'ene'}</b><span>${r.txt}</span><small>${tot} min en total</small><div class="bar"><i class="r" style="width:${r.n*r.r/tot*100}%"></i><i class="w" style="width:${r.n*r.w/tot*100}%"></i></div></div>`}).join('');
+  const wk=key(wkStart);$('revWeek').textContent='Semana del '+wkStart.getDate()+(wkStart.getMonth()===11?' dic':' ene')+'. Se guarda en este navegador.';
+  const rv=store['rev'+wk]||{};['r1','r2','r3'].forEach(id=>{if(document.activeElement!==$(id))$(id).value=rv[id]||''});
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;render()});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('button.blk');if(!b)return;const dd=dayData(dateOf(sel));dd.done[b.dataset.h]=!dd.done[b.dataset.h];save();render()});
+$('late').addEventListener('click',()=>{const dd=dayData(dateOf(sel));dd.late=!dd.late;save();render()});
+['r1','r2','r3'].forEach(id=>$(id).addEventListener('input',()=>{const k='rev'+key(wkStart);store[k]=store[k]||{};store[k][id]=$(id).value;save()}));
+render();
+}
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
+</body>
+</html>
