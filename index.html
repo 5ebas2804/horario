@@ -18,8 +18,9 @@
    IDEA: la madrugada — el día empieza a las 4:30 antes del amanecer.
    PICTURE: la línea del día con horas grandes colgando, que se va llenando al marcar.
    COLOUR and TYPE: azul petróleo de madrugada, coral de amanecer como acento; Sora + Inter.
-   LAYOUT: barra de días arriba, línea del día como protagonista, luego carrera y revisión. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f7f7,#0b1a1f);--card:light-dark(#ffffff,#12262d);--ink:light-dark(#0f2228,#e8f1f2);--mute:light-dark(#587076,#8aa5ab);--line:light-dark(#d5e1e3,#22404a);--deep:light-dark(#0e3a44,#0e3a44);--sun:#ff7a59;--sunsoft:light-dark(#ffe6de,#3a2520);--ok:light-dark(#0d7a6a,#4fd1b5)}
+   LAYOUT: barra de días arriba, línea del día como protagonista, luego carrera, fuerza y revisión. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f7,#0b1a1f);--card:light-dark(#ffffff,#12262d);--ink:light-dark(#0f2228,#e8f1f2);--mute:light-dark(#587076,#8aa5ab);--line:light-dark(#d5e1e3,#22404a);--deep:light-dark(#0e3a44,#0e3a44);--sun:#ff7a59;--sunsoft:light-dark(#ffe6de,#3a2520);--ok:light-dark(#0d7a6a,#4fd1b5);
+  --sen:light-dark(#1f5fbf,#7fb0ff);--sensoft:light-dark(#e3edfc,#17284a);--sw:light-dark(#1d7a3a,#6fd68f);--swsoft:light-dark(#e1f4e6,#15361f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -39,6 +40,7 @@ button{font:inherit;cursor:pointer}
 .top .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
 .top h1{font-size:clamp(30px,5vw,46px);font-weight:800}
 .top p{margin:6px 0 0;color:#b9d6d6;max-width:46ch}
+.top .count{margin-top:10px;font-size:14px;font-weight:600;color:#eef7f6;font-variant-numeric:tabular-nums}
 .stats{display:flex;gap:22px}
 .stat b{display:block;font:800 clamp(28px,4vw,40px)/1 Sora,sans-serif;color:#ffb39d}
 .stat span{font-size:13px;color:#b9d6d6}
@@ -56,6 +58,7 @@ button{font:inherit;cursor:pointer}
     <div>
       <h1>Vacaciones en modo madrugada</h1>
       <p>7 dic – 23 ene. Marca cada bloque cuando lo termines. Si un día no sale, al otro se retoma: lo que no se vale es soltar dos días seguidos.</p>
+      <p class="count" id="sCount"></p>
     </div>
     <div class="stats">
       <div class="stat"><b id="sWeek">0%</b><span>de la semana</span></div>
@@ -86,6 +89,7 @@ button{font:inherit;cursor:pointer}
 .blk{margin:6px 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;color:var(--ink)}
 button.blk:hover{border-color:var(--mute)}
 .blk .bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--mute);display:grid;place-items:center;margin-top:2px;font-weight:800;color:#fff}
+button.bx{background:transparent;padding:0;width:32px!important;height:32px!important;margin-top:-2px!important}
 li.done .blk{background:light-dark(#e9f6f2,#123a33);border-color:transparent}
 li.done .bx{background:var(--ok);border-color:var(--ok)}
 li.done .blk h3{text-decoration:line-through;text-decoration-color:var(--ok)}
@@ -93,6 +97,20 @@ li.done .blk h3{text-decoration:line-through;text-decoration-color:var(--ok)}
 .blk p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .blk .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--sunsoft);color:light-dark(#8a2f17,#ffb39d);margin-top:6px}
 .fixed .blk{background:transparent;border-style:dashed}
+.blk .bd{flex:1}
+.blk a{color:inherit;font-weight:600}
+/* Estudio: azul Señales, verde Software */
+.study .blk{border-left:5px solid var(--c)}
+.study.sen{--c:var(--sen);--cs:var(--sensoft)}.study.sw{--c:var(--sw);--cs:var(--swsoft)}
+.study .chip{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--cs);color:var(--c);margin-bottom:4px}
+li.study.done .blk{border-left-color:var(--c)}
+.study .mat a{color:var(--c);text-decoration:underline;text-underline-offset:2px;margin-right:10px;white-space:nowrap;display:inline-block}
+.study .mat .file{color:var(--ink)}
+.study.sen .dot{border-color:var(--sen)}.study.sw .dot{border-color:var(--sw)}
+.rds{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.rd{min-width:48px;min-height:40px;padding:0 10px;border-radius:10px;border:2px solid var(--mute);background:transparent;color:var(--ink);font-weight:700}
+.rd[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.jump{font-size:14px}
 @media(max-width:520px){.tl li{grid-template-columns:62px 20px minmax(0,1fr);gap:0 8px}.tl .t{font-size:17px}}
 </style>
 <main class="band">
@@ -106,24 +124,88 @@ li.done .blk h3{text-decoration:line-through;text-decoration-color:var(--ok)}
 </main>
 
 <style>
+/* Temporizador (lo usan correr, estiramientos y fuerza) */
+.tmr{margin-top:14px;padding:16px;border-radius:16px;background:color-mix(in srgb,currentColor 8%,transparent);border:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.tmr .tm-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.8}
+.tmr .tm-lbl{font:800 clamp(22px,5vw,30px)/1.15 Sora,sans-serif;margin-top:6px;color:var(--k,var(--sun))}
+.tmr[data-k=t]{--k:#ff7a59}.tmr[data-k=c]{--k:#4fd1b5}.tmr[data-k=x]{--k:#ff9a7d}
+.tmr .tm-big{font:800 clamp(56px,16vw,88px)/1 Sora,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.tmr .tm-bar{height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 15%,transparent);overflow:hidden}
+.tmr .tm-bar i{display:block;height:100%;width:0;background:var(--k,var(--sun))}
+.tmr .tm-sub{font-size:14px;margin-top:8px;opacity:.85}
+.tmr .tm-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tmr .tm-btns button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;font-weight:600}
+.tmr .tm-btns button[data-a=pause]{background:var(--k,var(--sun));border-color:transparent;color:#1b0f0b}
+.go{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#ff7a59;color:#1b0f0b;font-weight:700}
+.go.alt{background:transparent;color:inherit;border:1px solid currentColor}
+.chk{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:700}
+.chk[aria-pressed=true]{background:#4fd1b5;border-color:#4fd1b5;color:#08302a}
+.play{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;white-space:nowrap}
+</style>
+
+<style>
 .run{background:var(--deep);color:#eef7f6}
-.run h2{color:#fff}.run p{color:#b9d6d6;margin:0 0 16px;max-width:60ch}
-.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.run h2{color:#fff}.run>.wrap>p{color:#b9d6d6;margin:0 0 16px;max-width:60ch}
+.run .rule{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(255,122,89,.15);border:1px solid rgba(255,122,89,.4);color:#ffd9cc;font-weight:600}
+.sess{padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin-bottom:18px}
+.sess .rd-head{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;color:#a9c9c9;font-size:14px}
+.sess .rd-head b{color:#fff;font:700 16px Sora,sans-serif}
+.sess select{font:inherit;font-size:14px;min-height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#0b2a32;color:#eef7f6;padding:0 8px}
+.sess .txt{font:700 clamp(19px,3.4vw,24px)/1.3 Sora,sans-serif;margin:10px 0 4px;color:#fff}
+.sess .tot{margin:0;color:#a9c9c9;font-size:14px}
+.sess .altp{margin:6px 0 0;color:#ffd9cc;font-size:14px}
+.sess .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .wk{padding:12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
 .wk b{display:block;font:700 13px Inter,sans-serif;color:#a9c9c9}
-.wk span{display:block;font:700 17px/1.3 Sora,sans-serif;margin-top:4px}
+.wk span{display:block;font:700 15px/1.3 Sora,sans-serif;margin-top:4px}
 .wk small{color:#a9c9c9;font-size:13px}
 .wk.now{background:#ff7a59;color:#1b0f0b;border-color:#ff7a59}.wk.now b,.wk.now small{color:#3b1d14}
 .wk.past{opacity:.55}
-.bar{display:flex;height:18px;border-radius:9px;overflow:hidden;margin-top:10px;background:rgba(255,255,255,.1)}
+.bar{display:flex;height:18px;border-radius:9px;overflow:hidden;margin-top:10px;background:rgba(255,255,255,.1);gap:1px}
 .bar i{display:block;height:100%}.bar .r{background:#ffb39d}.bar .w{background:rgba(255,255,255,.25)}
 .wk.now .bar .r{background:#1b0f0b}.wk.now .bar .w{background:rgba(0,0,0,.2)}
+.run h3{font-size:19px;margin:28px 0 6px;color:#fff}
+.stl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.stl li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.stl li small{display:block;color:#a9c9c9}
+.run .play{background:transparent;color:#eef7f6;border-color:rgba(255,255,255,.3)}
 </style>
-<section class="band run">
+<section class="band run" id="correr">
   <div class="wrap">
     <h2>Correr desde cero</h2>
-    <p>Lunes, miércoles y viernes. Trota a un ritmo en el que puedas hablar; si te ahogas, vas muy rápido. Si una semana se siente dura, repítela antes de subir.</p>
+    <p>Lunes, miércoles y viernes a las 6:30, después del estudio. Cada sesión: 5 min caminando rápido, los intervalos, 5 min caminando y los estiramientos de abajo. Todo a ritmo de conversación: si no puedes hablar mientras trotas, vas muy rápido.</p>
+    <div class="sess"><div id="runDay"></div><div id="runTimer"></div>
+      <p class="rule">Si una sesión no sale completa, repite esa semana antes de pasar a la siguiente.</p>
+    </div>
     <div class="weeks" id="weeks"></div>
+    <h3>Estiramientos · ~5 min</h3>
+    <p>Al final de cada día de correr. Suena un beep cuando toca cambiar de lado.</p>
+    <ul class="stl" id="stretch"></ul>
+    <div id="stTimer"></div>
+  </div>
+</section>
+
+<style>
+.fz-card{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.fz-head{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:baseline}
+.fz-head b{font:700 17px Sora,sans-serif}.fz-head span{color:var(--mute);font-size:14px}
+.ex{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px}
+.ex li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+.ex li small{display:block;color:var(--mute);font-size:13px}
+.ex .v{display:flex;gap:10px;align-items:center;font:700 18px Sora,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fz-rounds{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.fz-rounds .lbl{font-weight:600;margin-right:4px}
+.fz-note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.warn{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--sunsoft);color:light-dark(#8a2f17,#ffb39d);font-weight:600}
+#fuerza .tmr{color:var(--ink)}
+</style>
+<section class="band" id="fuerza">
+  <div class="wrap">
+    <h2>Fuerza en casa</h2>
+    <div class="fz-card"><div id="fzCard"></div><div id="fzTimer"></div>
+      <p class="warn">Si duele (no cansancio, dolor), paro ese ejercicio</p>
+    </div>
   </div>
 </section>
 
@@ -147,42 +229,75 @@ li.done .blk h3{text-decoration:line-through;text-decoration-color:var(--ok)}
     </div>
     <ul class="rules">
       <li><b>Dormir es parte del plan.</b> 9:30 a 4:30 son siete horas; el cuerpo y la memoria se arreglan durmiendo.</li>
-      <li><b>Madrugada sin celular.</b> El bloque de 4:45 es el único que nadie te quita: protégelo.</li>
+      <li><b>Madrugada sin celular.</b> El bloque de 4:30 a 6:30 es el único que nadie te quita: protégelo.</li>
       <li><b>TIC entra después.</b> Cuando vayas adelantado en Señales o Software, le cedes uno de sus días.</li>
     </ul>
   </div>
 </section>
 
+<script src="data/plan.js"></script>
 <script>
 {
+const P=window.PLAN||{estudio:[],correr:{calentamiento:5,enfriamiento:5,sinCarrera:[],semanas:[]},fuerza:{rondas:3,descanso:60,sinFuerza:[],fases:[],ejercicios:[]},estiramientos:[]};
+const CO=P.correr,FZ=P.fuerza;
 const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const SHORT=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-const START=new Date(2026,11,7), END=new Date(2027,0,23);
-const RUN=[
- {r:1,w:2,n:8,txt:'1 min trote · 2 caminar ×8'},
- {r:1,w:2,n:8,txt:'1 min trote · 2 caminar ×8'},
- {r:2,w:2,n:6,txt:'2 min trote · 2 caminar ×6'},
- {r:3,w:2,n:5,txt:'3 min trote · 2 caminar ×5'},
- {r:5,w:2,n:4,txt:'5 min trote · 2 caminar ×4'},
- {r:8,w:2,n:3,txt:'8 min trote · 2 caminar ×3'},
- {r:20,w:0,n:1,txt:'20 min seguidos'}];
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const today=new Date();today.setHours(0,0,0,0);
+const parseK=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+pad(s%60)};
+const fdate=d=>DN[d.getDay()]+' '+d.getDate()+' '+MES[d.getMonth()];
+const START=new Date(2026,11,7), END=new Date(2027,0,23);
+
+// Hoy en hora de Colombia (se puede forzar con ?hoy=AAAA-MM-DD para revisar otros días)
+function bogotaKey(){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return g('year')+'-'+g('month')+'-'+g('day')}catch(e){return key(new Date())}}
+const qHoy=new URLSearchParams(location.search).get('hoy')||'';
+const today=parseK(/^\d{4}-\d\d-\d\d$/.test(qHoy)?qHoy:bogotaKey());
 const monday=d=>{const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x};
 const ref=today<START?START:today;
 const wkStart=monday(ref);
-const runWeek=d=>Math.floor((monday(d)-START)/(7*864e5));
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+
+// ---- Datos del plan ----
+const STUDY={};P.estudio.forEach(s=>STUDY[s.fecha]=s);
+const inRange=(k,a,b)=>k>=a&&k<=b;
+const runWeekIdx=k=>CO.semanas.findIndex(w=>inRange(k,w.desde,w.hasta));
+const isRunDay=d=>{const g=d.getDay(),k=key(d);return(g===1||g===3||g===5)&&runWeekIdx(k)>=0&&!CO.sinCarrera.includes(k)};
+const fzPhase=k=>{const i=FZ.fases.findIndex(f=>inRange(k,f.desde,f.hasta));if(i>=0)return i;return FZ.fases.length&&k<FZ.fases[0].desde?0:FZ.fases.length-1};
+const isFzDay=d=>{const g=d.getDay(),k=key(d);return(g===2||g===4||g===6)&&FZ.fases.some(f=>inRange(k,f.desde,f.hasta))&&!FZ.sinFuerza.includes(k)};
+const nextDay=(d,test)=>{for(let i=1;i<=14;i++){const x=addDays(d,i);if(test(x))return x}return null};
+const secs=s=>{const[m,x]=s.split(':').map(Number);return m*60+(x||0)};
+function parseTramos(str){const out=[],re=/(\d+)x\[([^\]]*)\]|([TC])(\d+:\d\d)/g;let m;
+  while((m=re.exec(str))){if(m[1]){const inner=parseTramos(m[2]);for(let i=0;i<+m[1];i++)out.push(...inner)}
+  else out.push(m[3]==='T'?{k:'t',lbl:'Trotar',s:secs(m[4])}:{k:'c',lbl:'Caminar',s:secs(m[4])})}return out}
+const runSegs=(w,alt)=>[{k:'c',lbl:'Calentamiento · caminar rápido',s:CO.calentamiento*60},...parseTramos(alt&&w.alternativa?w.alternativa.tramos:w.tramos),{k:'c',lbl:'Enfriamiento · caminar',s:CO.enfriamiento*60}];
+const segMin=segs=>Math.round(segs.reduce((a,s)=>a+s.s,0)/60);
+
+// ---- Guardado (misma clave de siempre; migración del formato viejo) ----
 let store={};
 try{store=JSON.parse(localStorage.getItem('horarioVac')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('horarioVac',JSON.stringify(store))}catch(e){}};
-
-function runTxt(d,late){
-  const i=Math.min(Math.max(runWeek(d),0),RUN.length-1);
-  return late?'Versión corta: la mitad de las repeticiones':RUN[i].txt+' · semana '+(i+1);
+const isDayKey=k=>/^\d{4}-\d\d-\d\d$/.test(k);
+if((store._v|0)<2){
+  // Antes los checks se guardaban por título del bloque. Copiamos a ids estables sin borrar lo viejo.
+  for(const k of Object.keys(store)){
+    if(!isDayKey(k)||!store[k]||typeof store[k]!=='object')continue;
+    const dn=store[k].done=store[k].done||{};
+    if((dn['Señales']||dn['Ingeniería de Software'])&&dn.estudio===undefined&&STUDY[k])dn.estudio=true;
+    if(dn['Correr']&&dn.correr===undefined)dn.correr=true;
+    if(dn['Fuerza y estiramiento'])for(let r=1;r<=3;r++)if(dn['f'+r]===undefined)dn['f'+r]=true;
+  }
+  store._v=2;save();
 }
+const dayData=d=>store[key(d)]||(store[key(d)]={done:{},late:false});
+// Un check puede tener valor por defecto desde los datos (p. ej. "hecho": true del 7 dic)
+function isDone(k,id){const dd=store[k],v=dd&&dd.done&&dd.done[id];if(v!==undefined)return!!v;return id==='estudio'&&!!(STUDY[k]&&STUDY[k].hecho)}
+
+// ---- Bloques del día ----
 function blocks(d,late){
-  const g=d.getDay();
+  const g=d.getDay(),k=key(d);
   if(g===0)return[
     {t:'6:30',h:'Levantarse con calma',p:'Domingo sin alarma de 4:30, pero sin pasarte de las 7.'},
     {t:'8:00',h:'Ceres · bloque largo',p:'3 horas en la baquela. Deja algo para mostrar en la semana.',tag:'Ceres'},
@@ -191,49 +306,175 @@ function blocks(d,late){
     {t:'17:30',h:'Preparar la semana',p:'Qué temas de Señales y Software tocan.'},
     {t:'21:10',h:'Lectura',p:'20 min, en lugar de Instagram.'},
     {t:'21:30',h:'Dormir',p:'Mañana arranca a las 4:30.'}];
-  const sig=g===1||g===3||g===5;
-  const b=[
-    {t:'4:30',h:'Levantarse',p:'Agua, luz encendida, nada de celular.'},
-    {t:'4:45',h:sig?'Señales':'Ingeniería de Software',p:'Bloque profundo hasta 7:15. Un tema, de los fundamentos hacia arriba.',tag:'Estudio'},
-    {t:'7:15',h:'Desayuno y salir',p:'',fixed:1},
-    {t:'8:00',h:'Local',p:'Hasta las 6 (o más). No se marca: es fijo.',fixed:1}];
-  if(sig)b.push({t:'18:45',h:'Correr',p:runTxt(d,late),tag:'Físico'});
-  else b.push({t:'18:45',h:'Fuerza y estiramiento',p:late?'Versión corta: 10 min':'20 min en casa: sentadillas, flexiones, plancha, estirar.',tag:'Físico'});
+  const st=STUDY[k];
+  const b=[{t:'4:30',h:'Levantarse',p:'Agua, luz encendida, nada de celular.'}];
+  if(st)b.push({t:'4:30',sub:'a 6:30',id:'estudio',kind:'study',st});
+  if(isRunDay(d)){const w=CO.semanas[runWeekIdx(k)];b.push({t:'6:30',id:'correr',kind:'run',h:'Correr desde cero · semana '+w.semana,p:w.texto+'. Con calentamiento, enfriamiento y estiramientos.'})}
+  b.push({t:'7:15',h:'Desayuno y salir',p:'',fixed:1},
+         {t:'8:00',h:'Local',p:'Hasta las 6 (o más). No se marca: es fijo.',fixed:1});
+  if(isFzDay(d)){const n=late?Math.min(2,FZ.rondas):FZ.rondas;b.push({t:'18:45',kind:'fz',h:'Fuerza en casa',p:late?'Versión corta: '+n+' rondas.':FZ.rondas+' rondas, ~15–20 min.',rounds:n})}
   if(g===2||g===4)b.push({t:'19:15',h:'Ceres',p:late?'Versión corta: 30 min':'1 hora de avance continuo.',tag:'Ceres'});
   b.push({t:g===2||g===4?'20:15':'19:30',h:'Cena y libre',p:'',fixed:1},
          {t:'21:10',h:'Lectura',p:'20 min, en lugar de Instagram.'},
          {t:'21:30',h:'Dormir',p:'Siete horas hasta las 4:30.'});
   return b;
 }
-const dateOf=i=>{const d=new Date(wkStart);d.setDate(d.getDate()+i);return d};
-const dayData=d=>store[key(d)]||(store[key(d)]={done:{},late:false});
-const pct=d=>{const dd=store[key(d)];const bl=blocks(d,dd&&dd.late).filter(x=>!x.fixed);if(!dd)return 0;return bl.filter(x=>dd.done[x.h]).length/bl.length};
+const bid=b=>b.id||b.h;
+const units=b=>b.fixed?0:(b.rounds||1);
+const doneUnits=(k,b)=>{if(b.fixed)return 0;if(b.rounds){let n=0;for(let r=1;r<=b.rounds;r++)if(isDone(k,'f'+r))n++;return n}return isDone(k,bid(b))?1:0};
+const lateOf=d=>{const dd=store[key(d)];return!!(dd&&dd.late)};
+function dayCount(d){const k=key(d);let u=0,n=0;blocks(d,lateOf(d)).forEach(b=>{u+=units(b);n+=doneUnits(k,b)});return[n,u]}
+const pct=d=>{const[n,u]=dayCount(d);return u?n/u:0};
+const dateOf=i=>addDays(wkStart,i);
 let sel=(today>=wkStart&&today<dateOf(7))?(today.getDay()+6)%7:0;
+let runPick=null; // semana elegida a mano en la tarjeta de correr (para repetir una semana)
 
 const $=id=>document.getElementById(id);
+function matHTML(m){
+  if(Array.isArray(m))return m.filter(x=>x&&x.url).map(x=>/^https?:\/\//.test(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.txt||x.url)} ↗</a>`:`<span class="file">${esc(x.txt)}</span>`).join(' ');
+  return m?`<span class="file" title="${esc(P.carpetaSenales||'')}">${esc(m)}</span>`:'';
+}
+function liHTML(b,k){
+  const time=`<div class="t">${b.t}${b.sub?`<small>${esc(b.sub)}</small>`:''}</div><div class="rail"><span class="dot"></span></div>`;
+  if(b.fixed)return `<li class="fixed">${time}<div class="blk"><span class="bd"><h3>${esc(b.h)}</h3>${b.p?`<p>${esc(b.p)}</p>`:''}</span></div></li>`;
+  if(b.kind==='study'){
+    const s=b.st,sen=/señales/i.test(s.materia),done=isDone(k,'estudio');
+    const mat=matHTML(s.material);
+    return `<li class="study ${sen?'sen':'sw'} ${done?'done':''}">${time}<div class="blk"><button class="bx" data-k="estudio" aria-pressed="${done}" aria-label="Marcar estudio hecho">${done?'✓':''}</button><span class="bd">
+      <span class="chip">${esc(s.materia)}</span><h3>${esc(s.tema)}</h3>
+      ${mat?`<p class="mat">${Array.isArray(s.material)?'':'En el PC (SEÑALES): '}${mat}</p>`:''}
+      ${s.lectura?`<p>Libro: ${esc(s.lectura)}</p>`:''}
+      ${s.nota?`<span class="tag">${esc(s.nota)}</span>`:''}</span></div></li>`;
+  }
+  if(b.kind==='run'){const done=isDone(k,'correr');
+    return `<li class="${done?'done':''}">${time}<div class="blk"><button class="bx" data-k="correr" aria-pressed="${done}" aria-label="Marcar carrera hecha">${done?'✓':''}</button><span class="bd"><h3>${esc(b.h)}</h3><p>${esc(b.p)}</p><span class="tag">Físico</span> <a class="jump" href="#correr">Temporizador ↓</a></span></div></li>`}
+  if(b.kind==='fz'){const n=doneUnits(k,b),done=n===b.rounds;let r='';
+    for(let i=1;i<=b.rounds;i++){const on=isDone(k,'f'+i);r+=`<button class="rd" data-k="f${i}" aria-pressed="${on}" aria-label="Ronda ${i}">${on?'✓ ':''}R${i}</button>`}
+    return `<li class="${done?'done':''}">${time}<div class="blk"><span class="bd"><h3>${esc(b.h)}</h3><p>${esc(b.p)}</p><div class="rds">${r}<a class="jump" href="#fuerza">Ver rutina ↓</a></div></span></div></li>`}
+  const done=isDone(k,bid(b));
+  return `<li class="${done?'done':''}">${time}<button class="blk" data-k="${esc(bid(b))}" aria-pressed="${done}"><span class="bx">${done?'✓':''}</span><span><h3>${esc(b.h)}</h3>${b.p?`<p>${esc(b.p)}</p>`:''}${b.tag?`<span class="tag">${esc(b.tag)}</span>`:''}</span></button></li>`;
+}
+
+function renderRun(d){
+  const k=key(d),rd=isRunDay(d),target=rd?d:nextDay(d,isRunDay);
+  let auto=runWeekIdx(key(target||d));if(auto<0)auto=key(d)<CO.semanas[0].desde?0:CO.semanas.length-1;
+  const wi=runPick??auto,w=CO.semanas[wi];if(!w){$('runDay').innerHTML='';return}
+  const segs=runSegs(w,false),done=rd&&isDone(k,'correr');
+  const head=rd?`<b>${fdate(d)} · toca correr</b>`:target?`<b>${fdate(d)}: hoy no toca correr</b><span>Próxima: ${fdate(target)}</span>`:`<b>El plan de carrera ya terminó</b>`;
+  $('runDay').innerHTML=`<div class="rd-head">${head}<label>Sesión <select id="runWk">${CO.semanas.map((s,i)=>`<option value="${i}" ${i===wi?'selected':''}>Semana ${s.semana}${i===auto?' (la que toca)':''}</option>`).join('')}</select></label></div>
+    <p class="txt">${esc(w.texto)}</p><p class="tot">≈ ${segMin(segs)} min en total, con ${CO.calentamiento} min caminando rápido antes y ${CO.enfriamiento} min caminando después.</p>
+    ${w.alternativa?`<p class="altp">${esc(w.alternativa.texto)}</p>`:''}
+    <div class="btns"><button class="go" data-run="0">▶ Iniciar temporizador</button>${w.alternativa?`<button class="go alt" data-run="1">▶ Versión 2 × 10 min</button>`:''}${rd?`<button class="chk" data-k="correr" aria-pressed="${done}">${done?'✓ Sesión hecha':'Marcar sesión hecha'}</button>`:''}</div>`;
+}
+function renderFz(d){
+  const k=key(d),fi=fzPhase(k),f=FZ.fases[fi];if(!f){$('fzCard').innerHTML='';return}
+  const fd=isFzDay(d),late=lateOf(d),n=late?Math.min(2,FZ.rondas):FZ.rondas,nx=fd?null:nextDay(d,isFzDay);
+  const ex=FZ.ejercicios.filter(e=>e.valores[fi]!=null).map((e,i)=>{const v=e.valores[fi],timed=typeof v==='string';
+    return `<li><span><b>${esc(e.nombre)}</b>${e.nota?`<small>${esc(e.nota)}</small>`:''}</span><span class="v">${timed?esc(v):v+(e.nota&&/pierna|lado/.test(e.nota)?'':' reps')}${timed?`<button class="play" data-fz="${FZ.ejercicios.indexOf(e)}">▶</button>`:''}</span></li>`}).join('');
+  let rounds='';
+  if(fd){for(let i=1;i<=n;i++){const on=isDone(k,'f'+i);rounds+=`<button class="rd" data-k="f${i}" aria-pressed="${on}">${on?'✓ ':''}Ronda ${i}</button>`}
+    rounds=`<div class="fz-rounds"><span class="lbl">${fdate(d)}${late?' (versión corta)':''}:</span>${rounds}<button class="play" data-rest>▶ Descanso ${FZ.descanso} s</button></div>`}
+  else rounds=`<div class="fz-rounds"><span class="lbl">${fdate(d)}: hoy no toca fuerza.${nx?' Próxima: '+fdate(nx)+'.':''}</span><button class="play" data-rest>▶ Descanso ${FZ.descanso} s</button></div>`;
+  const nf=FZ.fases[fi+1];
+  $('fzCard').innerHTML=`<div class="fz-head"><b>${esc(f.nombre)}</b><span>${parseK(f.desde).getDate()} ${MES[parseK(f.desde).getMonth()]} – ${parseK(f.hasta).getDate()} ${MES[parseK(f.hasta).getMonth()]}</span></div>
+    <p class="fz-note">Martes, jueves y sábado. ${FZ.rondas} rondas de todo, con ${FZ.descanso} s de descanso entre rondas.</p>
+    <ul class="ex">${ex}</ul>${rounds}${nf?`<p class="fz-note">Sube a ${esc(nf.nombre.toLowerCase())} el ${fdate(parseK(nf.desde))}.</p>`:''}`;
+}
+
 function render(){
   $('days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=dateOf(i);return `<button aria-pressed="${i===sel}" data-i="${i}" class="${key(d)===key(today)?'today':''}">${SHORT[d.getDay()]}<small>${d.getDate()}</small><span class="m"><i style="width:${Math.round(pct(d)*100)}%"></i></span></button>`}).join('');
-  const d=dateOf(sel),dd=dayData(d);
+  const d=dateOf(sel),k=key(d),dd=dayData(d);
   $('dayTitle').textContent=DN[d.getDay()]+' '+d.getDate();
-  $('late').setAttribute('aria-pressed',dd.late);
-  $('late').style.display=d.getDay()===0?'none':'';
-  $('tl').innerHTML=blocks(d,dd.late).map(b=>{
-    const done=!b.fixed&&dd.done[b.h];
-    const inner=`${b.fixed?'':`<span class="bx">${done?'✓':''}</span>`}<span><h3></h3><p></p>${b.tag?`<span class="tag"></span>`:''}</span>`;
-    return `<li class="${b.fixed?'fixed':''} ${done?'done':''}"><div class="t">${b.t}</div><div class="rail"><span class="dot"></span></div>${b.fixed?`<div class="blk">${inner}</div>`:`<button class="blk" data-h="" aria-pressed="${!!done}">${inner}</button>`}</li>`}).join('');
-  const lis=$('tl').children,bl=blocks(d,dd.late);
-  bl.forEach((b,i)=>{const li=lis[i];li.querySelector('h3').textContent=b.h;li.querySelector('p').textContent=b.p;if(b.tag)li.querySelector('.tag').textContent=b.tag;const bt=li.querySelector('button');if(bt)bt.dataset.h=b.h});
-  let s=0;for(let i=0;i<7;i++)s+=pct(dateOf(i));
-  $('sWeek').textContent=Math.round(s/7*100)+'%';
-  const left=Math.ceil((END-today)/864e5);$('sLeft').textContent=left>0?left:0;
-  const rw=runWeek(today);
-  $('weeks').innerHTML=RUN.map((r,i)=>{const ds=new Date(START);ds.setDate(ds.getDate()+i*7);const tot=r.n*(r.r+r.w);return `<div class="wk ${i===rw?'now':i<rw?'past':''}"><b>Semana ${i+1} · ${ds.getDate()} ${ds.getMonth()===11?'dic':'ene'}</b><span>${r.txt}</span><small>${tot} min en total</small><div class="bar"><i class="r" style="width:${r.n*r.r/tot*100}%"></i><i class="w" style="width:${r.n*r.w/tot*100}%"></i></div></div>`}).join('');
-  const wk=key(wkStart);$('revWeek').textContent='Semana del '+wkStart.getDate()+(wkStart.getMonth()===11?' dic':' ene')+'. Se guarda en este navegador.';
+  $('late').setAttribute('aria-pressed',!!dd.late);
+  const g=d.getDay();$('late').style.display=(isFzDay(d)||g===2||g===4)?'':'none';
+  $('tl').innerHTML=blocks(d,dd.late).map(b=>liHTML(b,k)).join('');
+  // % de la semana: estudio, carreras, rondas de fuerza y los demás bloques marcables
+  let n=0,u=0;for(let i=0;i<7;i++){const[a,b]=dayCount(dateOf(i));n+=a;u+=b}
+  $('sWeek').textContent=(u?Math.round(n/u*100):0)+'%';
+  const left=Math.round((END-today)/864e5);$('sLeft').textContent=left>0?left:0;
+  // Contador general
+  const cnt=m=>{const all=P.estudio.filter(s=>s.materia===m);return all.filter(s=>isDone(s.fecha,'estudio')).length+'/'+all.length};
+  const runs=Object.keys(store).filter(x=>isDayKey(x)&&store[x]&&store[x].done&&store[x].done.correr===true&&isRunDay(parseK(x))).length;
+  $('sCount').textContent=`Señales: ${cnt('Señales')} · Ing. de Software: ${cnt('Ing. de Software')} · Carreras: ${runs}`;
+  // Correr
+  renderRun(d);
+  const rw=runWeekIdx(key(today))>=0?runWeekIdx(key(today)):(key(today)<(CO.semanas[0]||{}).desde?-1:CO.semanas.length);
+  $('weeks').innerHTML=CO.semanas.map((w,i)=>{const segs=runSegs(w,false),tot=segs.reduce((a,s)=>a+s.s,0),ds=parseK(w.desde);
+    return `<div class="wk ${i===rw?'now':i<rw?'past':''}"><b>Semana ${w.semana} · ${ds.getDate()} ${MES[ds.getMonth()]}</b><span>${esc(w.texto)}</span><small>≈ ${segMin(segs)} min en total</small><div class="bar">${segs.map(s=>`<i class="${s.k==='t'?'r':'w'}" style="width:${s.s/tot*100}%"></i>`).join('')}</div></div>`}).join('');
+  renderFz(d);
+  const wk=key(wkStart);$('revWeek').textContent='Semana del '+wkStart.getDate()+' '+MES[wkStart.getMonth()]+'. Se guarda en este navegador.';
   const rv=store['rev'+wk]||{};['r1','r2','r3'].forEach(id=>{if(document.activeElement!==$(id))$(id).value=rv[id]||''});
 }
-$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;render()});
-$('tl').addEventListener('click',e=>{const b=e.target.closest('button.blk');if(!b)return;const dd=dayData(dateOf(sel));dd.done[b.dataset.h]=!dd.done[b.dataset.h];save();render()});
+function toggle(id){const d=dateOf(sel),k=key(d),dd=dayData(d);dd.done[id]=!isDone(k,id);save();render()}
+
+// ---- Temporizador: se calcula con el reloj, así no se atrasa si el celular se demora ----
+const TM={segs:null};let actx=null,wl=null;
+function beep(n,f){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+  for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+0.02+i*0.22;o.frequency.value=f||880;o.connect(g);g.connect(actx.destination);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);o.start(t);o.stop(t+0.18)}}catch(e){}}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+async function wake(on){try{if(on){if('wakeLock' in navigator&&(!wl||wl.released))wl=await navigator.wakeLock.request('screen')}else if(wl){const l=wl;wl=null;await l.release()}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&TM.run){wake(true);tick()}});
+const elapsed=()=>TM.acc+(TM.run?Date.now()-TM.t0:0);
+function tStart(host,title,segs,doneMsg){
+  tStop();
+  beep(1,660); // también desbloquea el audio en el celular (tiene que pasar dentro del toque)
+  Object.assign(TM,{host,title,segs,doneMsg:doneMsg||'',acc:0,t0:Date.now(),run:true,idx:-1,total:segs.reduce((a,s)=>a+s.s,0)*1000});
+  host.innerHTML=`<div class="tmr" data-k="x"><div class="tm-top"><span>${esc(title)}</span><span class="tm-n"></span></div><div class="tm-lbl" aria-live="polite"></div><div class="tm-big"></div><div class="tm-bar"><i></i></div><div class="tm-sub"></div>
+    <div class="tm-btns"><button data-a="pause">Pausar</button><button data-a="skip">Saltar tramo</button><button data-a="stop">Terminar</button></div></div>`;
+  const q=s=>host.querySelector(s);TM.el={box:q('.tmr'),n:q('.tm-n'),lbl:q('.tm-lbl'),big:q('.tm-big'),bar:q('.tm-bar i'),sub:q('.tm-sub'),pause:q('[data-a=pause]'),skip:q('[data-a=skip]'),stop:q('[data-a=stop]')};
+  if(segs.length<2)TM.el.skip.hidden=true;
+  TM.iv=setInterval(tick,200);wake(true);tick();
+  host.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function segAt(e){let c=0,i=0;for(;i<TM.segs.length;i++){if(e<c+TM.segs[i].s*1000)break;c+=TM.segs[i].s*1000}return[i,c]}
+function tick(){
+  if(!TM.segs||TM.fin)return;
+  const e=elapsed();if(e>=TM.total)return finish();
+  const[i,c]=segAt(e),s=TM.segs[i],E=TM.el;
+  if(i!==TM.idx){if(TM.idx>=0){beep(2);buzz([200,100,200])}TM.idx=i;E.lbl.textContent=s.lbl;E.box.dataset.k=s.k||'x';
+    E.n.textContent=TM.segs.length>1?'Tramo '+(i+1)+' de '+TM.segs.length:'';}
+  E.big.textContent=fmt(Math.ceil((c+s.s*1000-e)/1000));
+  E.bar.style.width=((e-c)/(s.s*1000)*100)+'%';
+  const nx=TM.segs[i+1];
+  E.sub.textContent=(TM.run?'':'En pausa · ')+(nx?'Sigue: '+nx.lbl+' '+fmt(nx.s)+' · ':'')+'Faltan '+fmt(Math.ceil((TM.total-e)/1000))+' en total';
+}
+function finish(){
+  clearInterval(TM.iv);TM.run=false;TM.fin=true;beep(3,990);buzz([300,100,300,100,300]);wake(false);
+  const E=TM.el;E.lbl.textContent='¡Listo!';E.box.dataset.k='c';E.big.textContent='0:00';E.bar.style.width='100%';E.sub.textContent=TM.doneMsg;E.n.textContent='';
+  E.pause.hidden=true;E.skip.hidden=true;E.stop.textContent='Cerrar';
+}
+function tStop(){clearInterval(TM.iv);if(TM.host)TM.host.innerHTML='';Object.assign(TM,{segs:null,run:false,fin:false,host:null});wake(false)}
+function tAction(a){
+  if(!TM.segs)return;
+  if(a==='stop')return tStop();
+  if(TM.fin)return;
+  if(a==='pause'){if(TM.run){TM.acc=elapsed();TM.run=false;wake(false);TM.el.pause.textContent='Seguir'}else{TM.t0=Date.now();TM.run=true;wake(true);TM.el.pause.textContent='Pausar'}tick()}
+  if(a==='skip'){const[i,c]=segAt(elapsed());TM.acc=c+TM.segs[i].s*1000;TM.t0=Date.now();tick()}
+}
+['runTimer','stTimer','fzTimer'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&TM.host===$(id))tAction(b.dataset.a)}));
+
+// ---- Estiramientos (lista fija) ----
+const stSegs=s=>s.lados?s.lados.map(l=>({k:'x',lbl:s.nombre+' · '+l,s:s.segundos})):[{k:'x',lbl:s.nombre,s:s.segundos}];
+const stTotal=P.estiramientos.reduce((a,s)=>a+stSegs(s).reduce((b,x)=>b+x.s,0),0);
+$('stretch').innerHTML=P.estiramientos.map((s,i)=>`<li><span>${i+1}. ${esc(s.nombre)}<small>${s.segundos} s ${s.lados?'por '+(/pierna/i.test(s.lados[0])?'pierna':'lado'):''}</small></span><button class="play" data-st="${i}">▶ ${fmt(stSegs(s).reduce((b,x)=>b+x.s,0))}</button></li>`).join('')
+  +`<li><span><b>Todos seguidos</b><small>Uno tras otro, con beep en cada cambio</small></span><button class="play" data-st="all">▶ ${fmt(stTotal)}</button></li>`;
+$('stretch').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;
+  if(b.dataset.st==='all')tStart($('stTimer'),'Estiramientos',P.estiramientos.flatMap(stSegs),'Listo por hoy. Buen trabajo.');
+  else{const s=P.estiramientos[+b.dataset.st];tStart($('stTimer'),s.nombre,stSegs(s),'Sigue con el próximo.')}});
+
+// ---- Eventos ----
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;runPick=null;render()});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)toggle(b.dataset.k)});
 $('late').addEventListener('click',()=>{const dd=dayData(dateOf(sel));dd.late=!dd.late;save();render()});
+$('runDay').addEventListener('change',e=>{if(e.target.id==='runWk'){runPick=+e.target.value;renderRun(dateOf(sel))}});
+$('runDay').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k)return toggle(k.dataset.k);
+  const r=e.target.closest('[data-run]');if(!r)return;const w=CO.semanas[+$('runWk').value],alt=r.dataset.run==='1';
+  tStart($('runTimer'),'Semana '+w.semana+(alt?' · versión 2 × 10':''),runSegs(w,alt),'Marca la sesión y sigue con los estiramientos de abajo.')});
+$('fzCard').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k)return toggle(k.dataset.k);
+  if(e.target.closest('[data-rest]'))return tStart($('fzTimer'),'Descanso entre rondas',[{k:'c',lbl:'Descanso',s:FZ.descanso}],'A la siguiente ronda.');
+  const f=e.target.closest('[data-fz]');if(!f)return;const ex=FZ.ejercicios[+f.dataset.fz],v=parseInt(ex.valores[fzPhase(key(dateOf(sel)))],10);
+  tStart($('fzTimer'),ex.nombre,ex.lados?[{k:'x',lbl:ex.nombre+' · lado derecho',s:v},{k:'x',lbl:ex.nombre+' · lado izquierdo',s:v}]:[{k:'x',lbl:ex.nombre,s:v}],'Bien. Descansa y sigue.')});
 ['r1','r2','r3'].forEach(id=>$(id).addEventListener('input',()=>{const k='rev'+key(wkStart);store[k]=store[k]||{};store[k][id]=$(id).value;save()}));
 render();
 }
